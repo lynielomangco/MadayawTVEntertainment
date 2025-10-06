@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madayaw TV Entertainment</title>
+    <link rel="icon" type="images" href="mtv.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for a touch of unique style and hover animations */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .cta-button {
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover { 
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #f59e0b;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .department-card {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .department-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Department card hover background effect */
+        .department-card .card-bg-image {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .department-card:hover .card-bg-image {
+            opacity: 1;
+        }
+        .department-card:hover .card-content {
+            color: white;
+        }
+        .department-card:hover .card-content p {
+            color: #e5e7eb; /* A slightly dimmer white for paragraphs */
+        }
+
+        /* Mobile menu specific styles */
+        .mobile-menu-container {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu-open {
+            transform: translateX(0);
+        }
+
+        /* Improved content transition classes */
+        .content-transition {
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+        }
+        
+        .content-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .content-inactive {
+            opacity: 0;
+            visibility: hidden;
+            height: 0; /* Ensures it doesn't take up space when inactive */
+            overflow: hidden; /* Hides content overflow */
+        }
+        
+        .container-inactive {
+            height: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* Glowing button effect */
+        .glowing-button {
+            animation: dynamic-glow 8s ease-in-out infinite;
+        }
+
+        @keyframes dynamic-glow {
+            0% { /* Yellow Pulse */
+                transform: scale(1);
+                box-shadow: 0 0 10px #f59e0b, 0 0 25px #f59e0b, 0 0 50px #f59e0b;
+            }
+            5% {
+                transform: scale(1.03);
+                box-shadow: 0 0 15px #f59e0b, 0 0 35px #f59e0b, 0 0 70px #f59e0b;
+            }
+            10% {
+                transform: scale(1);
+                box-shadow: 0 0 10px #f59e0b, 0 0 25px #f59e0b, 0 0 50px #f59e0b;
+            }
+            33% { /* Transition to Red */
+                box-shadow: 0 0 10px #e21b1b, 0 0 25px #e21b1b, 0 0 50px #e21b1b;
+            }
+            /* Jitter Effect */
+            38% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+            42% { transform: translate(-2px, -2px); }
+            44% { transform: translate(2px, 2px); }
+            46% { transform: translate(0, 0); }
+            
+            66% { /* Transition to Blue */
+                box-shadow: 0 0 10px #2563eb, 0 0 25px #2563eb, 0 0 50px #2563eb;
+            }
+            100% { /* Fade back to Yellow */
+                transform: scale(1);
+                box-shadow: 0 0 10px #f59e0b, 0 0 25px #f59e0b, 0 0 50px #f59e0b;
+            }
+        }
+
+        /* Moving gradient background */
+        .gradient-bg {
+            background: linear-gradient(90deg, #f59e0b, #e21b1b, #2563eb, #f59e0b);
+            background-size: 200% auto;
+            animation: moving-gradient 4s linear infinite;
+        }
+
+        @keyframes moving-gradient {
+            to {
+                background-position: 200% center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    
+    <!-- Header & Navigation (remains visible at all times) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" id="home-link" class="text-3xl font-extrabold text-[#f59e0b] tracking-wider flex items-center cursor-pointer">
+                Madayaw <span class="text-[#e21b1b]">TV</span> <span class="text-[#2563eb]">Entertainment</span>
+                <!-- Logo Image -->
+                <img src="mtv.jpg" alt="Madayaw TV Entertainment Logo" class="w-8 h-8 ml-2">
+           </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 text-lg font-semibold">
+                <a href="#departments" class="nav-link text-gray-700 hover:text-[#2563eb] py-2">Departments</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-[#2563eb] py-2">About Us</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-[#2563eb] py-2">Contact</a>
+                <!-- Cart Icon -->
+                <button id="cart-button" class="relative text-gray-700 hover:text-[#2563eb] transition-colors">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute -top-1 -right-2 bg-[#e21b1b] text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                </button>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu-container fixed top-0 left-0 w-64 h-full bg-white shadow-xl z-50 transform -translate-x-full md:hidden">
+            <div class="p-6">
+                <div class="flex justify-end">
+                    <button id="close-menu-btn" class="text-gray-600 focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <nav class="flex flex-col space-y-4 text-xl font-semibold mt-8">
+                    <a href="#departments" class="text-gray-700 hover:text-[#2563eb]">Departments</a>
+                    <a href="#about" class="text-gray-700 hover:text-[#2563eb]">About Us</a>
+                    <a href="#contact" class="text-gray-700 hover:text-[#2563eb]">Contact</a>
+                    <a href="#" id="mobile-cart-link" class="text-gray-700 hover:text-[#2563eb] flex items-center">
+                        Cart <span id="mobile-cart-count" class="ml-2 bg-[#e21b1b] text-white text-sm rounded-full h-6 w-6 flex items-center justify-center font-bold">0</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Initial content container (the hero section), initially active -->
+        <div id="initial-content" class="relative content-transition content-active">
+            <!-- Faded Background for Hero -->
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <div class="flex h-full w-full">
+                    <img src="mtv2.jpg" alt="" class="w-1/2 h-full object-cover">
+                    <img src="mtv3.jpg" alt="" class="w-1/2 h-full object-cover">
+                </div>
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-black opacity-75"></div>
+            </div>
+
+            <!-- Hero Content -->
+            <section class="relative z-10 py-24 md:py-32 text-center text-white">
+                <div class="container mx-auto px-4">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight mb-4">
+                        Your Story, <span class="text-[#f59e0b]">Our Stage</span>.
+                    </h1>
+                    <p class="text-xl md:text-2xl font-light mb-8 max-w-2xl mx-auto">
+                        A multi-media powerhouse dedicated to creating, capturing, and broadcasting content that matters.
+                    </p>
+                    <button id="explore-button" class="bg-[#e21b1b] text-white py-3 px-8 rounded-full text-lg font-semibold cta-button">
+                        Explore Our Departments
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Full content container, initially inactive -->
+        <div id="full-content" class="content-transition content-inactive">
+            <div id="departments-main-header" class="container mx-auto px-4 pt-16 pb-8 content-transition content-active text-center">
+                <h2 class="text-4xl font-extrabold text-gray-900">Our Departments</h2>
+            </div>
+            
+            <!-- Departments Section -->
+            <section id="departments" class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <!-- This container holds the grid and will be hidden when a detail view is active -->
+                    <div id="departments-grid-container" class="content-transition content-active text-center">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Multi-media Production Department -->
+                        <div class="relative bg-white p-8 rounded-xl shadow-lg department-card cursor-pointer overflow-hidden" data-target="multimedia-details">
+                            <div class="card-bg-image absolute inset-0 z-0">
+                                <img src="multi 1.jpg" alt="Multi-media production background" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black opacity-75"></div>
+                            </div>
+                            <div class="card-content relative z-10">
+                                <div class="bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                                    <svg class="w-12 h-12 text-[#2563eb]" fill="currentColor" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM16 12l-4-3v6l4-3z"/></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Multi-media Production</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    We specialize in livestreaming, video production, photography, and professional editing for all types of events, from political sessions and weddings to birthday parties.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Media/News Department -->
+                        <div class="relative bg-white p-8 rounded-xl shadow-lg department-card cursor-pointer overflow-hidden" data-target="media-news-details">
+                            <div class="card-bg-image absolute inset-0 z-0">
+                                <img src="news1.png" alt="Media & News background" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black opacity-75"></div>
+                            </div>
+                            <div class="card-content relative z-10">
+                                <div class="bg-yellow-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                                    <svg class="w-12 h-12 text-[#f59e0b]" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2h-3V2H9v2H6c-1.1 0-2 .9-2 2v15c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zM4 17h16V7H4v10zm4-4h2v2h-2v-2zm-4 4h2v2H4v-2zM18 13h2v2h-2v-2zM18 7h2v2h-2V7z"/></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Media & News</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Our team reports on recent and trending news, from political sessions to Gen-Z culture and hip-hop updates, across all major social media platforms. We identify and report what’s trending nationwide.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Radio Station Department -->
+                        <div class="relative bg-white p-8 rounded-xl shadow-lg department-card cursor-pointer overflow-hidden" data-target="radio-details">
+                            <div class="card-bg-image absolute inset-0 z-0">
+                                <img src="multi 3.jpg" alt="Radio Station background" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black opacity-75"></div>
+                            </div>
+                            <div class="card-content relative z-10">
+                                <div class="bg-red-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                                    <svg class="w-12 h-12 text-[#e21b1b]" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zM4 17h16V7H4v10zm4-4h2v2h-2v-2zm-4 4h2v2H4v-2zM18 13h2v2h-2v-2zM18 7h2v2h-2V7z"/></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Radio Station</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Our radio division is at the forefront of audio entertainment, offering services in podcasting, product and business promotion, guest invitations, music advertising, and more.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Record Label Department -->
+                        <div class="relative bg-white p-8 rounded-xl shadow-lg department-card cursor-pointer overflow-hidden" data-target="record-label-details">
+                            <div class="card-bg-image absolute inset-0 z-0">
+          _                      <img src="Recstu2.jpg" alt="Record Label background" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black opacity-75"></div>
+                            </div>
+                            <div class="card-content relative z-10">
+                                <div class="bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                                    <svg class="w-12 h-12 text-[#2563eb]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Record Label</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Serving as a full-service recording studio for local artists, rappers, and singers. We also create custom jingles, business anthems, and professional audio for our clients.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Product/Item "Herbal Lunes" Business -->
+                        <div class="relative bg-white p-8 rounded-xl shadow-lg department-card cursor-pointer overflow-hidden" data-target="products-details">
+                            <div class="card-bg-image absolute inset-0 z-0">
+                                <img src="Lunas.png" alt="Products background" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black opacity-75"></div>
+                            </div>
+                            <div class="card-content relative z-10">
+                                <div class="bg-yellow-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                                    <svg class="w-12 h-12 text-[#f59e0b]" fill="currentColor" viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-4 14H6V8h2c0-1.1.9-2 2-2s2 .9 2 2h2v12z"/></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Products</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Our dedicated business department offers a range of high-quality products, including herbal ointments and other wellness items, with more on the way.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Department Detail Views (Initially Hidden) -->
+                    <div id="department-details-container">
+                        <!-- Multi-media Production Details -->
+                        <div id="multimedia-details" class="content-transition content-inactive">
+                            <div class="flex flex-col items-center text-center mb-8">
+                                <button class="back-to-departments-btn bg-[#e21b1b] text-white py-2 px-6 rounded-full text-lg font-semibold cta-button mb-4">Back</button>
+                                <h3 class="text-3xl font-bold text-gray-900">Multi-media Production</h3>
+                            </div>
+                            <div class="space-y-4 text-lg text-gray-700 max-w-6xl mx-auto">
+                                <p>Our Multi-media Production department is the creative engine behind stunning visual content. We handle everything from concept to final cut, ensuring your story is told with impact and professionalism.</p>
+                                <ul class="list-disc list-inside space-y-2 pl-4">
+                                    <li><strong>Promotional Videos:</strong> Crafting compelling videos for your brand, product, or service that engage and convert.</li>
+                                    <li><strong>Livestreaming Services:</strong> Professional, multi-camera livestreaming for political sessions, corporate events, webinars, and personal celebrations.</li>
+                                    <li><strong>Event Coverage:</strong> Capturing the magic of weddings, birthdays, and other special occasions with high-quality photography and videography.</li>
+                                    <li><strong>Post-Production:</strong> Expert video editing, color grading, and sound design to give your project a polished, cinematic feel.</li>
+                                </ul>
+
+                                <!-- Image Gallery -->
+                                <div class="py-12 text-center">
+                                    <button id="show-gallery-btn" class="text-white py-3 px-8 rounded-full text-lg font-semibold cta-button glowing-button gradient-bg">
+                                        Click here to see Work in Action!
+                                    </button>
+                                    <div id="work-gallery-container" class="mt-8 content-transition content-inactive">
+                                        <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+                                            <div class="md:col-span-3 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 1.jpg" alt="Multi-media production example 1" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="md:col-span-3 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 2.jpg" alt="Multi-media production example 2" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="md:col-span-2 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 3.jpg" alt="Multi-media production example 3" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="md:col-span-2 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 4.jpg" alt="Multi-media production example 4" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="md:col-span-2 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 5.jpg" alt="Multi-media production example 5" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="md:col-span-3 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 6.jpg" alt="Multi-media production example 6" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="md:col-span-3 rounded-lg overflow-hidden department-card">
+                                                <img src="multi 7.jpg" alt="Multi-media production example 7" class="w-full h-full object-cover">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Media & News Details -->
+                        <div id="media-news-details" class="content-transition content-inactive">
+                            <div class="flex flex-col items-center text-center mb-8">
+                                <button class="back-to-departments-btn bg-[#e21b1b] text-white py-2 px-6 rounded-full text-lg font-semibold cta-button mb-4">Back</button>
+                                <h3 class="text-3xl font-bold text-gray-900">Media & News</h3>
+                            </div>
+                            <div class="space-y-8 text-lg text-gray-700 max-w-4xl mx-auto">
+                                <p>Stay informed with our Media & News department. We have our finger on the pulse of what's current and deliver timely, relevant news across a variety of platforms.</p>
+                                <ul class="list-disc list-inside space-y-2 pl-4">
+                                    <li><strong>Trending News Reporting:</strong> From local politics to global events, we cover the stories that matter.</li>
+                                    
+                                    <li><strong>Social Media Distribution:</strong> We identify and report what’s trending nationwide, delivering content where the audience is.</li>
+                                </ul>
+
+                                <!-- Facebook Page Feed --> 
+                                <div class="mt-12 text-center">
+                                    <h4 class="inline-block text-lg font-semibold text-white py-3 px-8 rounded-full mb-8 glowing-button gradient-bg">Ikaw Balita Official FB Page</h4>
+                                    <div class="flex justify-center">
+                                        <div class="fb-page" data-href="https://web.facebook.com/profile.php?id=61558067492739" data-tabs="timeline" data-width="500" data-height="1000" data-small-header="false" data-adapt-container-width="false" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://web.facebook.com/profile.php?id=61558067492739" class="fb-xfbml-parse-ignore"><a href="https://web.facebook.com/profile.php?id=61558067492739">Ikaw Balita</a></blockquote></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Radio Station Details -->
+                        <div id="radio-details" class="content-transition content-inactive">
+                            <div class="flex flex-col items-center text-center mb-8">
+                                <button class="back-to-departments-btn bg-[#e21b1b] text-white py-2 px-6 rounded-full text-lg font-semibold cta-button mb-4">Back</button>
+                                <h3 class="text-3xl font-bold text-gray-900">Radio Station</h3>
+                            </div>
+                            <div class="space-y-4 text-lg text-gray-700 max-w-4xl mx-auto">
+                                <p>Our radio division is at the forefront of audio entertainment, creating engaging content for listeners everywhere.</p>
+                                <ul class="list-disc list-inside space-y-2 pl-4">
+                                    <li><strong>Podcasting:</strong> Production of high-quality podcasts on a wide range of topics.</li>
+                                    <li><strong>Promotional Services:</strong> We help businesses and products reach a wider audience through on-air promotion.</li>
+                                    <li><strong>Music Advertising:</strong> A platform for artists to get their music heard.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Record Label Details -->
+                        <div id="record-label-details" class="content-transition content-inactive">
+                            <div class="flex flex-col items-center text-center mb-8">
+                                <button class="back-to-departments-btn bg-[#e21b1b] text-white py-2 px-6 rounded-full text-lg font-semibold cta-button mb-4">Back</button>
+                                <h3 class="text-3xl font-bold text-gray-900">Record Label</h3>
+                            </div>
+                            <div class="space-y-4 text-lg text-gray-700 max-w-4xl mx-auto">
+                                <p>We are a full-service recording studio and label dedicated to nurturing local talent and producing professional-grade audio.</p>
+                                <ul class="list-disc list-inside space-y-2 pl-4">
+                                    <li><strong>Artist Development:</strong> Supporting local artists, rappers, and singers from recording to release.</li>
+                                    <li><strong>Custom Audio:</strong> Creation of memorable jingles, business anthems, and other custom audio solutions.</li>
+                                    <li><strong>Studio Services:</strong> State-of-the-art recording, mixing, and mastering services.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Products Details -->
+                        <div id="products-details" class="content-transition content-inactive">
+                            <div class="flex flex-col items-center text-center mb-8">
+                                <button class="back-to-departments-btn bg-[#e21b1b] text-white py-2 px-6 rounded-full text-lg font-semibold cta-button mb-4">Back</button>
+                                <h3 class="text-3xl font-bold text-gray-900">Our Products</h3>
+                            </div>
+                            <!-- Product Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                                <!-- Product 1: Herbal Lunes -->
+                                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
+                                    <img src="Lunas.png" alt="Herbal Lunes Ointment" class="w-full h-48 object-cover">
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <h4 class="text-xl font-bold">Herbal Lunas Ointment</h4>
+                                        <p class="text-gray-600 mt-2 flex-grow">A flagship line of herbal ointments designed for wellness and relief.</p>
+                                        <div class="flex justify-between items-center mt-4">
+                                            <span class="text-2xl font-bold text-[#2563eb]">₱199.00</span>
+                                            <button class="add-to-cart-btn bg-[#e21b1b] text-white py-2 px-4 rounded-lg font-semibold cta-button" data-id="1" data-name="Herbal Lunes Ointment" data-price="199.00" data-image="Lunas.png">
+                                                Add to Cart
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Product 2: MTV T-Shirt -->
+                                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
+                                    <img src="tshirt.png" alt="MTV Branded T-Shirt" class="w-full h-48 object-cover">
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <h4 class="text-xl font-bold">MTV T-Shirt</h4>
+                                        <p class="text-gray-600 mt-2 flex-grow">High-quality cotton t-shirt with the official Madayaw TV Entertainment logo.</p>
+                                        <div class="flex justify-between items-center mt-4">
+                                            <span class="text-2xl font-bold text-[#2563eb]">₱599.00</span>
+                                            <button class="add-to-cart-btn bg-[#e21b1b] text-white py-2 px-4 rounded-lg font-semibold cta-button" data-id="2" data-name="MTV T-Shirt" data-price="599.00" data-image="tshirt.png">
+                                                Add to Cart
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Add more products here as needed -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Us Section -->
+            <section id="about" class="bg-gray-100 py-16 md:py-24 text-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6">About Us</h2>
+                    <p class="text-lg md:text-xl max-w-3xl mx-auto">
+                        Madayaw TV Entertainment is more than just a media company; we are a hub of creativity and innovation. Born from a passion for storytelling, we've grown into a multi-faceted entity that serves our community with dynamic media solutions, from visual production and trending news to groundbreaking music and wellness products.
+                    </p>
+                    
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-4 mt-8">
+                        <!-- This content was part of the previous design and is no longer needed with the global background -->
+                        
+                        
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-16 md:py-24">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Get in Touch</h2>
+                    <div class="max-w-xl mx-auto">
+                        <p class="text-lg mb-8 text-gray-600">
+                            Ready to elevate your project? Send us a message and a member of our team will get back to you shortly.
+                        </p>
+                        <form class="space-y-6">
+                            <input type="text" placeholder="Your Name" class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#2563eb] focus:border-transparent transition-all duration-300" required>
+                            <input type="email" placeholder="Your Email" class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#2563eb] focus:border-transparent transition-all duration-300" required>
+                            <textarea placeholder="Your Message" rows="5" class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#2563eb] focus:border-transparent transition-all duration-300" required></textarea>
+                            <button type="submit" class="w-full bg-[#e21b1b] text-white py-4 rounded-full text-lg font-semibold hover-lift transition-all duration-300">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-10">
+        <div class="container mx-auto px-4 text-center flex flex-col items-center space-y-4">
+            <div class="space-y-2">
+                <p class="text-lg font-bold text-white">Follow us on:</p>
+                <div class="flex justify-center space-x-6 text-2xl">
+                    <!-- Facebook Icon -->
+                    <a href="https://web.facebook.com/MadayawTV" class="group flex flex-col items-center hover:text-blue-500 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.04c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm2.5 5.5l.5-3.5h-3v2c0 1.5.5 2.5 2.5 2.5zm-2.5 4v6h-3v-6h-2v-3h2v-2.5c0-2.5 1.5-4 4-4h3.5v3h-2.5c-1.5 0-2 .5-2 2v2.5h4v3h-4z"/></svg>
+                        <span class="block text-sm font-semibold mt-1">Facebook</span>
+                    </a>
+                    <!-- Instagram Icon -->
+                    <a href="https://www.instagram.com/ikawbalita" class="group flex flex-col items-center hover:text-pink-500 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07c3.252.155 4.939 2.106 5.068 5.308.064 1.636.064 2.155.064 6.002 0 3.847 0 4.365-.064 6.002-.129 3.202-1.796 5.153-5.068 5.308-1.266.06-1.646.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.155-4.939-2.106-5.068-5.308-.064-1.636-.064-2.155-.064-6.002 0-3.847 0-4.365.064-6.002.129-3.202 1.796-5.153 5.068-5.308 1.266-.06 1.646-.07 4.85-.07zm-2.85 1.837c-3.111 0-3.565.012-4.825.07-2.923.139-4.453 1.956-4.57 4.93-.058 1.554-.058 2.052-.058 5.655s0 4.101.058 5.655c.117 2.973 1.647 4.791 4.57 4.93 1.26.058 1.714.07 4.825.07s3.565-.012 4.825-.07c2.923-.139 4.453-1.956 4.57-4.93.058-1.554.058-2.052.058-5.655s0-4.101-.058-5.655c-.117-2.974-1.647-4.792-4.57-4.93-1.26-.058-1.714-.07-4.825-.07zm0 2.5c3.085 0 3.491.011 4.74.067 2.656.126 4.026 1.543 4.156 4.156.059 1.25.059 1.655.059 4.74s0 3.49-.059 4.74c-.13 2.613-1.5 4.029-4.156 4.156-1.249.058-1.655.067-4.74.067s-3.491-.011-4.74-.067c-2.656-.126-4.026-1.543-4.156-4.156-.059-1.25-.059-1.655-.059-4.74s0-3.49.059-4.74c.13-2.613 1.5-4.029 4.156-4.156 1.249-.058 1.655-.067 4.74-.067zm-1.25 1.5h1.25c2.485 0 4.5 2.015 4.5 4.5s-2.015 4.5-4.5 4.5-4.5-2.015-4.5-4.5 2.015-4.5 4.5-4.5zm0 1.5c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm5.75-.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+                        <span class="block text-sm font-semibold mt-1">Instagram</span>
+                    </a>
+                    
+                    <!-- YouTube Icon -->
+                    <a href="#" class="group flex flex-col items-center hover:text-red-600 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.04c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm4.5 13.5l-5 3.5v-7l5 3.5zm3.5-2.5c-.2-.6-.4-1.2-.8-1.8-.4-.6-.9-1.1-1.5-1.5a4.2 4.2 0 00-2-1.2c-1.3-.3-2.6-.5-4-.5s-2.7.2-4 .5c-.7.2-1.3.6-1.9 1.2s-1.1 1.2-1.5 1.8c-.4.6-.7 1.2-.8 1.8-.1.6-.1 1.2-.1 1.8s.1 1.2.1 1.8c.1.6.4 1.2.8 1.8s.9 1.1 1.5 1.5a4.2 4.2 0 002 1.2c1.3.3 2.6.5 4 .5s2.7-.2 4-.5c.7-.2 1.3-.6 1.9-1.2s1.1-1.2 1.5-1.8c.4-.6.7-1.2.8-1.8.1-.6.1-1.2.1-1.8s-.1-1.2-.1-1.8z"/></svg>
+                        <span class="block text-sm font-semibold mt-1">YouTube</span>
+                    </a>
+
+                    <!-- TikTok Icon -->
+                    <a href="#" class="group flex flex-col items-center hover:text-black transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.3 2.1c.1.3.2.7.2 1v6.7c0 .4-.2.8-.5 1-.3.2-.7.3-1.1.1l-2.4-.7c-.3-.1-.5-.4-.5-.8V4.2c0-2-.8-3.4-2.8-3.6h-.1C3.5 2.1 2 4.1 2 6.7v10.4c0 3.8 3.1 6.9 6.9 6.9 3.4 0 5.4-2.1 6.2-4.1.2-.5.1-1.1-.3-1.5-.4-.4-1-.5-1.5-.3-.7.3-1.9.9-3.2.9-2.3 0-4.1-1.8-4.1-4.1V10.7c0-.5.4-.9.9-.9.4 0 .8.4.9.8v5.5c0 .3.2.6.5.7l2.4.7c.3.1.5-.2.5-.5V8.1c0-1.1 0-2.2.1-3.3.1-1 .5-2 1.4-2.5 1.1-.5 2.4-.1 3.2.8.5.5.7 1.2.7 1.9v8.3c0 1.1-.9 2-2 2h-1c-1.1 0-2-.9-2-2V9.6c0-1.3-.9-2.4-2.2-2.4H12c-.5 0-1-.4-1.2-.9-.2-.5 0-1.1.4-1.4.3-.3.8-.4 1.2-.1.4.3.7.8.9 1.3.1.2.3.4.5.5z"/></svg>
+                        <span class="block text-sm font-semibold mt-1">TikTok</span>
+                    </a>
+                </div>
+            </div>
+            <p>&copy; 2025 Madayaw TV Entertainment. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 class="text-2xl font-bold">Your Shopping Cart</h3>
+                <button id="close-cart-btn" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <!-- Cart Items -->
+            <div id="cart-items-container" class="p-6 max-h-96 overflow-y-auto">
+                <!-- Cart items will be dynamically inserted here -->
+                <p id="empty-cart-msg">Your cart is empty.</p>
+            </div>
+            <!-- Modal Footer -->
+            <div class="p-6 border-t space-y-4">
+                <div class="flex justify-between text-xl font-bold"><span>Total:</span> <span id="cart-total">₱0.00</span></div>
+                <button class="w-full bg-[#2563eb] text-white py-3 rounded-lg text-lg font-semibold cta-button">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook SDK for JavaScript -->
+    <div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0" nonce="LzW2sE4A"></script>
+    
+    <!-- JavaScript for Mobile Menu & new "Explore" button behavior -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const homeLink = document.getElementById('home-link');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const exploreButton = document.getElementById('explore-button');
+            const initialContent = document.getElementById('initial-content');
+            const fullContent = document.getElementById('full-content');
+            const departmentsGrid = document.getElementById('departments-grid-container');
+            const departmentCards = document.querySelectorAll('.department-card');
+            const departmentDetailViews = document.querySelectorAll('#department-details-container > div');
+            const backToDeptsButtons = document.querySelectorAll('.back-to-departments-btn');
+            const departmentsSection = document.getElementById('departments');
+            const departmentsMainHeader = document.getElementById('departments-main-header');
+            const showGalleryBtn = document.getElementById('show-gallery-btn');
+            const workGalleryContainer = document.getElementById('work-gallery-container');
+
+            // E-commerce elements
+            const cartButton = document.getElementById('cart-button');
+            const mobileCartLink = document.getElementById('mobile-cart-link');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartCount = document.getElementById('cart-count');
+            const mobileCartCount = document.getElementById('mobile-cart-count');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartTotal = document.getElementById('cart-total');
+            const emptyCartMsg = document.getElementById('empty-cart-msg');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+            let cart = [];
+            const DEV_STATE_KEY = 'dev-ui-state';
+
+            // Handle mobile menu functionality
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('mobile-menu-open');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('mobile-menu-open');
+                document.body.style.overflow = 'auto';
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('mobile-menu-open');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Handle the transition between initial and full content
+            exploreButton.addEventListener('click', () => {
+                // Deactivate initial content
+                initialContent.classList.remove('content-active');
+                initialContent.classList.add('content-inactive');
+
+                // Activate full content
+                fullContent.classList.remove('content-inactive');
+                fullContent.classList.add('content-active');
+                
+                // Save state for live reload
+                sessionStorage.setItem(DEV_STATE_KEY, JSON.stringify({ mainView: 'fullContent' }));
+
+                // Scroll to the top of the new section
+                setTimeout(() => {
+                    window.scrollTo({ top: fullContent.offsetTop, behavior: 'smooth' });
+                }, 500); // Waits for the transition to finish
+            }); 
+
+            // Handle clicking the main logo/header to return home
+            homeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Show the initial hero section
+                initialContent.classList.add('content-active');
+                initialContent.classList.remove('content-inactive');
+
+                // Hide the main content section
+                fullContent.classList.add('content-inactive');
+                fullContent.classList.remove('content-active');
+
+                // --- Reset the state of the departments section for the next visit ---
+                // Hide all detail views
+                departmentDetailViews.forEach(view => {
+                    view.classList.add('content-inactive');
+                    view.classList.remove('content-active');
+                });
+                // Show the main grid and header
+                departmentsGrid.classList.add('content-active');
+                departmentsGrid.classList.remove('content-inactive');
+                departmentsMainHeader.classList.add('content-active');
+                departmentsMainHeader.classList.remove('content-inactive');
+
+                // Clear the dev state and scroll to top
+                sessionStorage.removeItem(DEV_STATE_KEY);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Handle clicking on a department card
+            departmentCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const targetId = card.dataset.target;
+                    const targetDetailView = document.getElementById(targetId);
+
+                    // Fix: Prevent layout shift by setting a min-height on the parent section
+                    const gridHeight = departmentsGrid.offsetHeight;
+                    departmentsSection.style.minHeight = `${gridHeight}px`;
+
+                    if (targetDetailView) {
+                        // Hide the main grid
+                        departmentsGrid.classList.remove('content-active');
+                        departmentsGrid.classList.add('content-inactive');
+
+                        // Hide the main "Our Departments" header
+                        departmentsMainHeader.classList.remove('content-active');
+                        departmentsMainHeader.classList.add('content-inactive');
+
+                        // Show the detail view after a short delay for the fade-out to start
+                        setTimeout(() => {
+                            targetDetailView.classList.remove('content-inactive');
+                            targetDetailView.classList.add('content-active');
+                            departmentsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                            // Save state for live reload
+                            sessionStorage.setItem(DEV_STATE_KEY, JSON.stringify({ mainView: 'fullContent', activeDetail: targetId }));
+                        }, 100); // A small delay for a smoother visual transition
+                    }
+                });
+            });
+
+            // Handle clicking the "Back" button from a department detail view
+            backToDeptsButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const activeDetailView = button.closest('.content-active');
+
+                    if (activeDetailView) {
+                        // Hide the detail view
+                        activeDetailView.classList.remove('content-active');
+                        activeDetailView.classList.add('content-inactive');
+
+                        // Show the main grid
+                        departmentsGrid.classList.remove('content-inactive');
+                        departmentsGrid.classList.add('content-active');
+
+                        // Show the main "Our Departments" header
+                        departmentsMainHeader.classList.remove('content-inactive');
+                        departmentsMainHeader.classList.add('content-active');
+
+                        // Update state for live reload
+                        sessionStorage.setItem(DEV_STATE_KEY, JSON.stringify({ mainView: 'fullContent', activeDetail: null }));
+                    }
+
+                    // Fix: Reset the min-height when going back to the grid
+                    departmentsSection.style.minHeight = '0';
+                });
+            });
+
+            // Handle revealing the work gallery
+            showGalleryBtn.addEventListener('click', () => {
+                workGalleryContainer.classList.remove('content-inactive');
+                workGalleryContainer.classList.add('content-active');
+                showGalleryBtn.style.display = 'none'; // Hide the button after click
+            });
+
+            // --- Development Live-Reload State Persistence ---
+            const restoreViewState = () => {
+                const savedStateJSON = sessionStorage.getItem(DEV_STATE_KEY);
+                if (!savedStateJSON) return;
+
+                const savedState = JSON.parse(savedStateJSON);
+
+                if (savedState.mainView === 'fullContent') {
+                    // Immediately switch to the full content view
+                    initialContent.classList.remove('content-active');
+                    initialContent.classList.add('content-inactive');
+                    fullContent.classList.remove('content-inactive');
+                    fullContent.classList.add('content-active');
+
+                    if (savedState.activeDetail) {
+                        const targetDetailView = document.getElementById(savedState.activeDetail);
+                        if (targetDetailView) {
+                            // Also show the specific department detail view
+                            departmentsGrid.classList.remove('content-active');
+                            departmentsGrid.classList.add('content-inactive');
+                            departmentsMainHeader.classList.remove('content-active');
+                            departmentsMainHeader.classList.add('content-inactive');
+                            targetDetailView.classList.remove('content-inactive');
+                            targetDetailView.classList.add('content-active');
+                        }
+                    }
+                }
+            };
+
+            // Restore the view state on page load
+            restoreViewState();
+
+            window.addEventListener('beforeunload', () => {
+                // Optional: Clear the state when the tab is fully closed, not just reloaded.
+            });
+
+            // --- E-commerce Functionality ---
+
+            const openCart = () => {
+                cartModal.classList.remove('hidden');
+                cartModal.classList.add('flex');
+            };
+
+            const closeCart = () => {
+                cartModal.classList.add('hidden');
+                cartModal.classList.remove('flex');
+            };
+
+            cartButton.addEventListener('click', openCart);
+            mobileCartLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                mobileMenu.classList.remove('mobile-menu-open'); // Close mobile menu
+                document.body.style.overflow = 'auto';
+                openCart();
+            });
+            closeCartBtn.addEventListener('click', closeCart);
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    const image = e.target.dataset.image;
+
+                    const existingItem = cart.find(item => item.id === id);
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.push({ id, name, price, quantity: 1, image });
+                    }
+                    updateCartUI();
+                });
+            });
+
+            const updateCartUI = () => {
+                // Update cart count badge
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                mobileCartCount.textContent = totalItems;
+
+                // Update cart modal
+                if (cart.length === 0) {
+                    emptyCartMsg.style.display = 'block';
+                    cartItemsContainer.innerHTML = '';
+                    cartItemsContainer.appendChild(emptyCartMsg);
+                } else {
+                    emptyCartMsg.style.display = 'none';
+                    cartItemsContainer.innerHTML = '';
+                    cart.forEach(item => {
+                        const itemEl = document.createElement('div');
+                        itemEl.className = 'flex justify-between items-center mb-4';
+                        itemEl.innerHTML = `
+                            <div class="flex items-center">
+                                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md mr-4">
+                                <div class="flex-grow">
+                                    <p class="font-bold">${item.name}</p>
+                                    <p class="text-sm text-gray-600">₱${item.price.toFixed(2)} x ${item.quantity}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <p class="font-bold text-right">₱${(item.price * item.quantity).toFixed(2)}</p>
+                                <button class="text-red-500 hover:text-red-700 remove-item-btn ml-4" data-id="${item.id}">&times;</button>
+                            </div>
+                        `;
+                        cartItemsContainer.appendChild(itemEl);
+                    });
+                }
+
+                // Update total price
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `₱${total.toFixed(2)}`;
+            };
+
+            cartItemsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-item-btn')) {
+                    const id = e.target.dataset.id;
+                    cart = cart.filter(item => item.id !== id);
+                    updateCartUI();
+                }
+            });
+
+        });
+    </script>
+    
+    
+    
+    
+</body>
+</html>
